@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 10 - E-commerce Navbar</title>
+<style>
+  body { margin: 0; }
+  .navbar { display: flex; flex-direction: column; justify-content: space-between; align-items: center; background: #222; padding: 1em; }
+  .navbar a { color: white; text-decoration: none; }
+  .logo { font-size: 1.4rem; font-weight: bold; }
+  .links { list-style: none; margin: 0; padding: 0; text-align: center; }
+  .links li { display: block; padding: 0.6em 1em; }
+  .actions a { display: inline-block; margin-left: 1em; font-weight: bold; }
+  main { padding: 1%; }
+  main::after { content: ""; display: block; clear: both; }
+  h2 { margin: 0; }
+  .offer { float: right; width: 30%; text-align: right; }
+  @media (min-width: 769px) {
+    .navbar { flex-direction: row; }
+    .links li { display: inline-block; }
+  }
+</style>
+</head>
+<body>
+  <nav class="navbar">
+    <a class="logo" href="#">ShopEase</a>
+    <ul class="links">
+      <li><a href="#">Home</a></li><li><a href="#">Products</a></li><li><a href="#">Categories</a></li><li><a href="#">Deals</a></li><li><a href="#">Contact</a></li>
+    </ul>
+    <div class="actions"><a href="#">Cart &#128722;</a><a href="#">Login</a></div>
+  </nav>
+  <main>
+    <div class="offer">Free delivery on your first order</div>
+    <h2>Welcome to ShopEase!</h2>
+    <div>Your one-stop destination for all shopping needs.</div>
+  </main>
+</body>
+</html>
