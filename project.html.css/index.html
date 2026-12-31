@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Glow & Go | Beauty Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    color: #292326;
+    background: white;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input {
+    font: inherit;
+}
+
+/* TOP BAR */
+
+.top-strip {
+    background: #f8e9ed;
+    color: #754653;
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+}
+
+/* HEADER */
+
+.site-header {
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px #4b283008;
+}
+
+.header-main {
+    max-width: 1240px;
+    margin: auto;
+    min-height: 76px;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.brand {
+    font-family: "Playfair Display", serif;
+    font-size: 32px;
+    font-weight: bold;
+    color: #d62965;
+}
+
+.brand span {
+    color: #a66a79;
+    font-style: italic;
+}
+
+.main-nav {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+.main-nav a,
+.category-nav a {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.main-nav a:hover,
+.category-nav a:hover {
+    color: #d62965;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-left: auto;
+}
+
+.search-box {
+    background: #f8f6f6;
+    padding: 10px;
+    width: 220px;
+    display: flex;
+    gap: 8px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+}
+
+.bag {
+    font-size: 24px;
+    position: relative;
+}
+
+.bag-count {
+    position: absolute;
+    top: -5px;
+    right: -10px;
+    background: #d62965;
+    color: white;
+    border-radius: 50%;
+    font-size: 10px;
+    padding: 3px 6px;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 22px;
+}
+
+.category-nav {
+    border-top: 1px solid #f3eff0;
+    padding: 13px;
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+}
+
+/* HERO SECTION */
+
+.hero {
+    max-width: 1240px;
+    min-height: 475px;
+    margin: 22px auto;
+    padding: 35px 55px 32px 75px;
+    background: #f9edef;
+    display: grid;
+    grid-template-columns: 1fr 1.08fr;
+    align-items: center;
+    overflow: hidden;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #b26b7e;
+    margin-bottom: 14px;
+}
+
+.hero h1 {
+    font-family: "Playfair Display", serif;
+    font-size: 60px;
+    line-height: 1.1;
+    margin-bottom: 18px;
+}
+
+.hero h1 em {
+    color: #c72c60;
+}
+
+.hero-text {
+    max-width: 350px;
+    color: #786d71;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: #d52d65;
+    color: white;
+    padding: 14px 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.primary-btn:hover {
+    background: #ad1d4d;
+}
+
+.hero-note {
+    margin-top: 30px;
+    font-size: 11px;
+    color: #9a858c;
+}
+
+.hero-art {
+    height: 405px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-art img {
+    width: 78%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 48% 48% 8px 8px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-circle {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: #f1d6dc;
+}
+
+.hero-sticker {
+    position: absolute;
+    right: 0;
+    bottom: 30px;
+    z-index: 2;
+    background: white;
+    color: #c52b60;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    font-family: "Playfair Display", serif;
+    font-size: 17px;
+}
+
+/* TRUST SECTION */
+
+.trust-row {
+    max-width: 1080px;
+    margin: auto;
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #f1edef;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.trust-row div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    color: #72666b;
+}
+
+.trust-row b {
+    font-size: 20px;
+    color: #cf4771;
+}
+
+/* COMMON SECTION */
+
+.section {
+    max-width: 1180px;
+    margin: 75px auto;
+    padding: 0 25px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 35px;
+}
+
+.text-link {
+    color: #c72c60;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* CATEGORIES */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 17px;
+}
+
+.category-card {
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.category-card img {
+    width: 100%;
+    aspect-ratio: 1/1.15;
+    object-fit: cover;
+    border-radius: 48% 48% 5px 5px;
+    margin-bottom: 12px;
+    transition: .3s;
+}
+
+.category-card:hover img {
+    transform: translateY(-5px);
+}
+
+/* OFFER BANNER */
+
+.promo-banner {
+    max-width: 1130px;
+    min-height: 290px;
+    margin: auto;
+    background: #e7d9d0;
+    position: relative;
+    overflow: hidden;
+    padding: 40px 65px;
+}
+
+.promo-banner h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.promo-banner p {
+    margin-bottom: 18px;
+    font-size: 12px;
+}
+
+.promo-image {
+    position: absolute;
+    right: 5%;
+    top: 0;
+    width: 43%;
+    height: 100%;
+}
+
+.promo-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.light-btn {
+    background: white;
+    color: #a34b5f;
+    padding: 12px 16px;
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.promo-bubble {
+    position: absolute;
+    right: 39%;
+    top: 35px;
+    background: #cf3565;
+    color: white;
+    border-radius: 50%;
+    width: 90px;
+    height: 90px;
+    display: grid;
+    place-content: center;
+    text-align: center;
+}
+
+/* PRODUCTS */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.product-card {
+    min-width: 0;
+}
+
+.product-image {
+    height: 270px;
+    background: #f7f3f2;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.product-card:hover img {
+    transform: scale(1.04);
+}
+
+.tag {
+    position: absolute;
+    z-index: 2;
+    top: 10px;
+    left: 10px;
+    background: white;
+    padding: 6px 8px;
+    font-size: 9px;
+    font-weight: bold;
+    color: #9a596c;
+}
+
+.heart {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    z-index: 2;
+    border: none;
+    background: white;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.heart.liked {
+    color: #d52d65;
+}
+
+.product-brand {
+    color: #a16c7a;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 15px 0 5px;
+}
+
+.product-card h3 {
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.rating {
+    color: #e3a33d;
+    font-size: 11px;
+}
+
+.rating span {
+    color: #8e8387;
+}
+
+.price {
+    font-size: 13px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.price del {
+    color: #a69da0;
+    font-size: 10px;
+    font-weight: normal;
+}
+
+.price b {
+    color: #27916a;
+    font-size: 10px;
+}
+
+.add-btn {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d52d65;
+    background: white;
+    color: #c72c60;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 11px;
+}
+
+.add-btn:hover,
+.add-btn.added {
+    background: #d52d65;
+    color: white;
+}
+
+/* SELF CARE BANNER */
+
+.brand-band {
+    background: #f8ecef;
+    text-align: center;
+    padding: 60px 20px;
+    margin-top: 80px;
+}
+
+.brand-band h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.brand-band h2 em {
+    color: #c72c60;
+}
+
+/* EDITORIAL SECTION */
+
+.editorial-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 18px;
+}
+
+.editorial-card {
+    height: 340px;
+    position: relative;
+    overflow: hidden;
+    background: #eee;
+}
+
+.editorial-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.editorial-card:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #28191c9c, transparent);
+}
+
+.editorial-card div {
+    position: absolute;
+    z-index: 2;
+    left: 28px;
+    bottom: 27px;
+    color: white;
+}
+
+.editorial-card h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+/* NEWSLETTER */
+
+.newsletter {
+    background: #f8f4f3;
+    padding: 45px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.newsletter h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 32px;
+}
+
+.newsletter p {
+    font-size: 12px;
+    color: #83777b;
+    margin-top: 10px;
+}
+
+.newsletter-form {
+    width: 42%;
+}
+
+.newsletter-form input {
+    width: 65%;
+    padding: 12px;
+    border: none;
+    border-bottom: 1px solid #b7a9ad;
+    outline: none;
+}
+
+.newsletter-form button {
+    border: none;
+    background: transparent;
+    color: #c72c60;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #292326;
+    color: white;
+    padding: 50px 5% 20px;
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.4fr;
+    gap: 35px;
+    padding-bottom: 35px;
+}
+
+.footer h4 {
+    margin-bottom: 15px;
+}
+
+.footer-top a:not(.brand) {
+    display: block;
+    font-size: 11px;
+    color: #b5a7ac;
+    margin: 12px 0;
+}
+
+.footer-brand p {
+    color: #b5a7ac;
+    font-size: 11px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+.footer-bottom {
+    border-top: 1px solid #51464a;
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #b5a7ac;
+}
+
+/* TABLET RESPONSIVENESS */
+
+@media(max-width: 1050px) {
+
+    .header-main {
+        gap: 18px;
+    }
+
+    .main-nav {
+        gap: 13px;
+    }
+
+    .search-box {
+        width: 180px;
+    }
+
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width: 800px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .header-main {
+        min-height: 65px;
+        padding: 10px 18px;
+        gap: 15px;
+    }
+
+    .brand {
+        font-size: 27px;
+    }
+
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 20px;
+        flex-wrap: wrap;
+    }
+
+    .main-nav.nav-open {
+        display: flex;
+    }
+
+    .search-box {
+        width: 120px;
+    }
+
+    .signin {
+        display: none;
+    }
+
+    .category-nav {
+        justify-content: flex-start;
+        overflow-x: auto;
+        gap: 22px;
+    }
+
+    .hero {
+        padding: 30px;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .hero-art {
+        height: 300px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .product-image {
+        height: 250px;
+    }
+
+    .editorial-card {
+        height: 290px;
+    }
+
+    .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* SMALL MOBILE */
+
+@media(max-width: 520px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 30px 20px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero-art {
+        height: 250px;
+    }
+
+    .hero-circle {
+        width: 220px;
+        height: 220px;
+    }
+
+    .trust-row {
+        justify-content: center;
+    }
+
+    .trust-row div {
+        width: 45%;
+    }
+
+    .section {
+        padding: 0 17px;
+        margin: 50px auto;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px 10px;
+    }
+
+    .promo-banner {
+        margin: 0 10px;
+        padding: 25px 20px;
+        min-height: 245px;
+    }
+
+    .promo-banner h2 {
+        font-size: 30px;
+    }
+
+    .promo-image {
+        opacity: .5;
+        right: -8%;
+        width: 55%;
+    }
+
+    .product-grid {
+        gap: 25px 12px;
+    }
+
+    .product-image {
+        height: 190px;
+    }
+
+    .editorial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .editorial-card {
+        height: 270px;
+    }
+
+    .newsletter {
+        display: block;
+        padding: 35px 22px;
+    }
+
+    .newsletter-form {
+        width: 100%;
+        margin-top: 25px;
+    }
+
+    .newsletter-form input {
+        width: 65%;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px 15px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+
+<div class="top-strip">
+    ✨ Beauty that feels like you |
+    Free shipping on orders above ₹499
+</div>
+
+
+<!-- HEADER -->
+
+<header class="site-header">
+
+    <div class="header-main">
+
+        <button class="menu-toggle">☰</button>
+
+        <a href="#" class="brand">
+            glow<span>&</span>go
+        </a>
+
+        <nav class="main-nav">
+            <a href="#makeup">Makeup</a>
+            <a href="#skin">Skin</a>
+            <a href="#hair">Hair</a>
+            <a href="#bath">Bath & Body</a>
+            <a href="#fragrance">Fragrance</a>
+            <a href="#offers">Offers</a>
+        </nav>
+
+        <div class="header-actions">
+
+            <div class="search-box">
+                ⌕
+                <input type="search" placeholder="Search products">
+            </div>
+
+            <a href="#account" class="signin">Sign in</a>
+
+            <a href="#cart" class="bag">
+                ♡
+                <span class="bag-count">0</span>
+            </a>
+
+        </div>
+
+    </div>
+
+    <nav class="category-nav">
+        <a href="#new">New & Now</a>
+        <a href="#bestsellers">Bestsellers</a>
+        <a href="#makeup">Face</a>
+        <a href="#makeup">Lips</a>
+        <a href="#skin">Skincare</a>
+        <a href="#hair">Haircare</a>
+        <a href="#fragrance">Luxury</a>
+        <a href="#offers">Beauty Deals</a>
+    </nav>
+
+</header>
+
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="new">
+
+    <div>
+
+        <p class="eyebrow">THE GLOW EDIT · NEW SEASON</p>
+
+        <h1>
+            Your beauty.<br>
+            <em>Your rules.</em>
+        </h1>
+
+        <p class="hero-text">
+            Discover feel-good essentials, cult favourites
+            and little luxuries made for your everyday glow.
+        </p>
+
+        <a href="#bestsellers" class="primary-btn">
+            Shop the edit →
+        </a>
+
+        <div class="hero-note">
+            ✦ Your next favourite is waiting
+        </div>
+
+    </div>
+
+    <div class="hero-art">
+
+        <div class="hero-circle"></div>
+
+        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1100&q=85" alt="Beauty products">
+
+        <div class="hero-sticker">
+            A little<br>more glow ✦
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TRUST -->
+
+<section class="trust-row">
+
+    <div><b>✦</b> 100% authentic products</div>
+    <div><b>♡</b> Beauty for everyone</div>
+    <div><b>↗</b> Easy returns</div>
+    <div><b>✧</b> New finds every week</div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <div>
+            <p class="eyebrow">FIND YOUR FAVOURITE</p>
+            <h2>Shop by category</h2>
+        </div>
+
+        <a href="#bestsellers" class="text-link">
+            Explore all →
+        </a>
+
+    </div>
+
+    <div class="category-grid">
+
+        <a href="#makeup" class="category-card">
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=600&q=80" alt="Makeup">
+            <span>Makeup</span>
+        </a>
+
+        <a href="#skin" class="category-card">
+            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=80" alt="Skincare">
+            <span>Skincare</span>
+        </a>
+
+        <a href="#hair" class="category-card">
+            <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=600&q=80" alt="Haircare">
+            <span>Haircare</span>
+        </a>
+
+        <a href="#bath" class="category-card">
+            <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=600&q=80" alt="Bath">
+            <span>Bath & Body</span>
+        </a>
+
+        <a href="#fragrance" class="category-card">
+            <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80" alt="Perfume">
+            <span>Fragrance</span>
+        </a>
+
+        <a href="#offers" class="category-card">
+            <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=600&q=80" alt="Beauty tools">
+            <span>Beauty tools</span>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- OFFERS -->
+
+<section class="promo-banner" id="offers">
+
+    <p class="eyebrow">A GOOD DAY TO GLOW</p>
+
+    <h2>
+        Little treats.<br>
+        Lovely prices.
+    </h2>
+
+    <p>Refresh your routine with feel-good beauty picks.</p>
+
+    <a href="#bestsellers" class="light-btn">
+        Shop offers →
+    </a>
+
+    <div class="promo-image">
+        <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=900&q=85" alt="Skincare products">
+    </div>
+
+    <div class="promo-bubble">
+        UP TO<br>
+        <strong>40%</strong><br>
+        OFF*
+    </div>
+
+</section>
+
+
+<!-- PRODUCTS -->
+
+<section class="section" id="bestsellers">
+
+    <div class="section-heading">
+
+        <div>
+            <p class="eyebrow">THE INTERNET'S FAVOURITES</p>
+            <h2>Glow-getters</h2>
+            <p>The products everyone's adding to their routine.</p>
+        </div>
+
+        <a href="#makeup" class="text-link">View all →</a>
+
+    </div>
+
+    <div class="product-grid">
+
+        <!-- PRODUCT 1 -->
+
+        <article class="product-card" id="makeup">
+
+            <div class="product-image">
+
+                <span class="tag">BESTSELLER</span>
+
+                <button class="heart">♡</button>
+
+                <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=700&q=85" alt="Lipstick">
+
+            </div>
+
+            <p class="product-brand">GLOW THEORY</p>
+
+            <h3>Velvet Matte Lip Colour</h3>
+
+            <div class="rating">★★★★★ <span>(248)</span></div>
+
+            <p class="price">
+                ₹599 <del>₹799</del>
+                <b>25% off</b>
+            </p>
+
+            <button class="add-btn">Add to bag</button>
+
+        </article>
+
+
+        <!-- PRODUCT 2 -->
+
+        <article class="product-card" id="skin">
+
+            <div class="product-image">
+
+                <span class="tag">JUST IN</span>
+
+                <button class="heart">♡</button>
+
+                <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=85" alt="Serum">
+
+            </div>
+
+            <p class="product-brand">BOTANIC LAB</p>
+
+            <h3>Hydrating Glow Serum</h3>
+
+            <div class="rating">★★★★★ <span>(186)</span></div>
+
+            <p class="price">
+                ₹749 <del>₹999</del>
+                <b>25% off</b>
+            </p>
+
+            <button class="add-btn">Add to bag</button>
+
+        </article>
+
+
+        <!-- PRODUCT 3 -->
+
+        <article class="product-card" id="hair">
+
+            <div class="product-image">
+
+                <span class="tag">CUSTOMER LOVE</span>
+
+                <button class="heart">♡</button>
+
+                <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=85" alt="Hair mask">
+
+            </div>
+
+            <p class="product-brand">ROOT & RITUAL</p>
+
+            <h3>Nourish & Repair Hair Mask</h3>
+
+            <div class="rating">★★★★☆ <span>(92)</span></div>
+
+            <p class="price">
+                ₹499 <del>₹650</del>
+                <b>23% off</b>
+            </p>
+
+            <button class="add-btn">Add to bag</button>
+
+        </article>
+
+
+        <!-- PRODUCT 4 -->
+
+        <article class="product-card" id="fragrance">
+
+            <div class="product-image">
+
+                <span class="tag">TRENDING</span>
+
+                <button class="heart">♡</button>
+
+                <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=85" alt="Perfume">
+
+            </div>
+
+            <p class="product-brand">EAU DE DAY</p>
+
+            <h3>Soft Bloom Eau de Parfum</h3>
+
+            <div class="rating">★★★★★ <span>(314)</span></div>
+
+            <p class="price">
+                ₹1,199 <del>₹1,499</del>
+                <b>20% off</b>
+            </p>
+
+            <button class="add-btn">Add to bag</button>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- SELF CARE -->
+
+<section class="brand-band" id="bath">
+
+    <p class="eyebrow">GOOD SKIN DAYS START HERE</p>
+
+    <h2>
+        Make room for <em>self-care.</em>
+    </h2>
+
+    <p>Small rituals. Big feel-good energy.</p>
+
+    <a href="#skin" class="primary-btn">
+        Explore skincare →
+    </a>
+
+</section>
+
+
+<!-- EDITORIAL -->
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <div>
+            <p class="eyebrow">CURATED WITH LOVE</p>
+            <h2>The feel-good edit</h2>
+        </div>
+
+    </div>
+
+    <div class="editorial-grid">
+
+        <a href="#makeup" class="editorial-card">
+
+            <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=1100&q=85" alt="Makeup products">
+
+            <div>
+                <span>MAKEUP MOOD</span>
+                <h3>Colour outside<br>the lines.</h3>
+                <b>Discover makeup →</b>
+            </div>
+
+        </a>
+
+        <a href="#skin" class="editorial-card">
+
+            <img src="https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?auto=format&fit=crop&w=900&q=85" alt="Skincare">
+
+            <div>
+                <span>SKIN FIRST</span>
+                <h3>Your daily dose<br>of hydration.</h3>
+                <b>Shop skincare →</b>
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- NEWSLETTER -->
+
+<section class="newsletter">
+
+    <div>
+
+        <p class="eyebrow">A LITTLE LOVE IN YOUR INBOX</p>
+
+        <h2>Stay in the glow.</h2>
+
+        <p>
+            Get first dibs on new launches,
+            beauty tips and special treats.
+        </p>
+
+    </div>
+
+    <form class="newsletter-form">
+
+        <label for="email">Your email address</label>
+
+        <div>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="you@example.com"
+                required>
+
+            <button type="submit">Subscribe →</button>
+
+        </div>
+
+    </form>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-top">
+
+        <div class="footer-brand">
+
+            <a href="#" class="brand">
+                glow<span>&</span>go
+            </a>
+
+            <p>
+                Beauty, made joyful.<br>
+                Find your everyday glow with us.
+            </p>
+
+        </div>
+
+        <div>
+
+            <h4>Shop</h4>
+
+            <a href="#makeup">Makeup</a>
+            <a href="#skin">Skincare</a>
+            <a href="#hair">Haircare</a>
+            <a href="#fragrance">Fragrance</a>
+
+        </div>
+
+        <div>
+
+            <h4>Help</h4>
+
+            <a href="#contact">Contact us</a>
+            <a href="#shipping">Shipping & returns</a>
+            <a href="#faq">FAQs</a>
+            <a href="#orders">Track your order</a>
+
+        </div>
+
+        <div>
+
+            <h4>Follow the glow</h4>
+
+            <p>Instagram · Pinterest · YouTube</p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <span>© 2026 Glow & Go. Demo storefront.</span>
+
+        <span>Privacy · Terms · Cookies</span>
+
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// SHOPPING BAG COUNTER
+
+const count = document.querySelector(".bag-count");
+
+let bagItems = 0;
+
+document.querySelectorAll(".add-btn").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        bagItems++;
+
+        count.textContent = bagItems;
+
+        button.textContent = "Added ✓";
+
+        button.classList.add("added");
+
+        setTimeout(() => {
+
+            button.textContent = "Add to bag";
+
+            button.classList.remove("added");
+
+        }, 1200);
+
+    });
+
+});
+
+
+// WISHLIST
+
+document.querySelectorAll(".heart").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        button.classList.toggle("liked");
+
+        button.textContent =
+            button.classList.contains("liked") ? "♥" : "♡";
+
+    });
+
+});
+
+
+// MOBILE MENU
+
+document.querySelector(".menu-toggle")
+.addEventListener("click", () => {
+
+    document.querySelector(".main-nav")
+    .classList.toggle("nav-open");
+
+});
+
+</script>
+
+</body>
+</html>
