@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Form</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #ffffff;
+    color: #2e1065;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  
+
+  .form-box {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    border: 3px solid #a78bfa;
+    border-radius: 16px;
+    padding: 32px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #6d28d9;
+    font-size: 1.6rem;
+    margin-bottom: 24px;
+  }
+
+  .field {
+    margin-bottom: 20px;
+  }
+
+  label,
+  legend {
+    font-weight: 600;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  select {
+    width: 100%;
+    margin-top: 6px;
+    padding: 8px 4px;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #c4b5fd;
+  }
+
+  input:focus,
+  select:focus {
+    outline: none;
+    border-bottom-color: #6d28d9;
+    background: #f5f3ff;
+  }
+
+  fieldset {
+    border: none;
+  }
+
+  .options {
+    display: flex;
+    gap: 32px;
+    margin-top: 8px;
+  }
+
+  .options label,
+  .terms {
+    font-weight: 400;
+  }
+
+  input[type="radio"],
+  input[type="checkbox"] {
+    accent-color: #6d28d9;
+    margin-right: 6px;
+  }
+
+  .terms {
+    display: block;
+    margin-bottom: 24px;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    font: inherit;
+    font-weight: 600;
+    color: #ffffff;
+    background: #3428d9af;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #5b21b6;
+  }
+
+  button:focus-visible {
+    outline: 3px solid #a78bfa;
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+  <form class="form-box">
+    <h1>Student Registration Form</h1>
+
+    <div class="field">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter your name" required>
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required>
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter your password" minlength="8" required>
+    </div>
+
+    <fieldset class="field">
+      <legend>Gender</legend>
+      <div class="options">
+        <label><input type="radio" name="gender" value="male" required>Male</label>
+        <label><input type="radio" name="gender" value="female">Female</label>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label for="course">Course</label>
+      <select id="course" name="course" required>
+        <option value="" disabled selected>Select your course</option>
+        <option value="bca">BCA</option>
+        <option value="btech">B.Tech</option>
+        <option value="bsc">B.Sc</option>
+        <option value="mtech">m.tech</option>
+      </select>
+    </div>
+
+    <label class="terms">
+      <input type="checkbox" name="terms" required>
+      I agree to the terms and conditions
+    </label>
+
+    <button type="submit">Register</button>
+  </form>
+
+</body>
+</html>
